@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    # This image includes vector search support locally (no Atlas required)
+    container_name: knowledge-base-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGODB_INITDB_DATABASE=knowledge-base
+
+volumes:
+  mongo_data:
