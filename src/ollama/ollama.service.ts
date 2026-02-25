@@ -21,7 +21,7 @@ export class OllamaService {
   ) {
     this.baseUrl = config.getOrThrow<string>('OLLAMA_BASE_URL');
     this.embedModel = config.get<string>('OLLAMA_EMBED_MODEL', 'nomic-embed-text');
-    this.chatModel = config.get<string>('OLLAMA_CHAT_MODEL', 'llama3');
+    this.chatModel = config.get<string>('OLLAMA_CHAT_MODEL', 'ministral-3:3b');
   }
 
   /**

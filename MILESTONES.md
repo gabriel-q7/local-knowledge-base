@@ -14,7 +14,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 # 2. Pull the models you'll use
 ollama pull nomic-embed-text   # embedding model (768 dims)
-ollama pull llama3             # chat model
+ollama pull ministral-3:3b             # chat model
 
 # 3. Start local MongoDB with vector search support
 docker-compose up -d
@@ -53,7 +53,7 @@ Add a `GET /api/health` endpoint that returns:
 ```json
 {
   "app": "ok",
-  "ollama": { "ok": true, "models": ["nomic-embed-text:latest", "llama3:latest"] },
+  "ollama": { "ok": true, "models": ["nomic-embed-text:latest", "ministral-3:3b:latest"] },
   "mongo": "connected"
 }
 ```
@@ -451,7 +451,7 @@ curl -X POST http://localhost:11434/api/embeddings \
 
 # Chat (non-streaming)
 curl -X POST http://localhost:11434/api/chat \
-  -d '{"model": "llama3", "messages": [{"role": "user", "content": "Hi"}], "stream": false}'
+  -d '{"model": "ministral-3:3b", "messages": [{"role": "user", "content": "Hi"}], "stream": false}'
 ```
 
 ### Key Concepts Glossary

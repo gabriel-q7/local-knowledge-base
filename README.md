@@ -9,7 +9,7 @@ Built with **NestJS · TypeScript · Ollama · MongoDB** (vector search).
 ```bash
 # 1. Pull Ollama models
 ollama pull nomic-embed-text
-ollama pull llama3
+ollama pull ministral-3:3b
 
 # 2. Start MongoDB with vector search support
 docker-compose up -d
