@@ -20,7 +20,7 @@ export class Chunk {
   @Prop({ type: [Number], required: true })
   embedding: number[];
 
-  @Prop()
+  @Prop({ type: Object })
   metadata?: Record<string, unknown>;
 }
 
